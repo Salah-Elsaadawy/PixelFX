@@ -7,8 +7,9 @@ import re
 from pathlib import Path
 
 # --- 1. (Load Artifacts) ---
-BASE_DIR = Path(__file__).resolve().parent
-ARTIFACTS_DIR = BASE_DIR / "artifacts"
+# Get project root (parent of app directory)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 
 try:
     with open(ARTIFACTS_DIR / "best_model.pkl", "rb") as f:
@@ -21,7 +22,7 @@ try:
         threshold_info = pickle.load(f)
         OPTIMAL_THRESHOLD = threshold_info['optimal_threshold']
 except FileNotFoundError as e:
-    raise RuntimeError(f" Error loading artifacts: {e}. Make sure the 'artifacts' folder exists.")
+    raise RuntimeError(f" Error loading artifacts: {e}. Make sure the 'artifacts' folder exists at the project root.")
 
 app = FastAPI(title="Brain Rot Prediction API", version="1.0")
 
